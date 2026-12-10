@@ -34,15 +34,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sed -i '/^\/\/ ---- Hand model/,$d' project/app/build.gradle.kts
           sed -i 's/ android:accessibilityEventTypes="typeNone"//' \
             project/app/src/main/res/xml/accessibility_service_config.xml
           sed -i 's/^import androidx.compose.material3.ColumnScope$/import androidx.compose.foundation.layout.ColumnScope/' \
             project/app/src/main/java/ndr/aircrtl/ui/components/Components.kt
-          sed -i '/override fun onBind(intent: Intent?): IBinder? = null/d; /^import android.os.IBinder$/d' \
-            project/app/src/main/java/ndr/aircrtl/services/ControlService.kt
-          sed -i 's/^import androidx.compose.ui.offset$/import androidx.compose.foundation.layout.offset/' \
-            project/app/src/main/java/ndr/aircrtl/ui/screens/EditorScreen.kt
+          sed -i 's/Offset(it.x \* size.width, it.y \* size.height)/Offset((1f - it.x) * size.width, it.y * size.height)/' \
+            project/app/src/main/java/ndr/aircrtl/ui/components/CameraArea.kt
 
       - name: Download hand model (checksum verified)
         shell: bash
