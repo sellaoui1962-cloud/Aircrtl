@@ -30,10 +30,15 @@ jobs:
           fi
           test -f project/settings.gradle.kts
 
-      - name: Remove broken model-download block from build script
+      - name: Apply known fixes
         shell: bash
         run: |
+          set -euo pipefail
+          # Broken model-download block in build script (replaced by the step below)
           sed -i '/^\/\/ ---- Hand model/,$d' project/app/build.gradle.kts
+          # Invalid value in accessibility config: the default already means "no events"
+          sed -i 's/ android:accessibilityEventTypes="typeNone"//' \
+            project/app/src/main/res/xml/accessibility_service_config.xml
 
       - name: Download hand model (checksum verified)
         shell: bash
