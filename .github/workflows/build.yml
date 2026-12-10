@@ -34,11 +34,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          # Broken model-download block in build script (replaced by the step below)
           sed -i '/^\/\/ ---- Hand model/,$d' project/app/build.gradle.kts
-          # Invalid value in accessibility config: the default already means "no events"
           sed -i 's/ android:accessibilityEventTypes="typeNone"//' \
             project/app/src/main/res/xml/accessibility_service_config.xml
+          sed -i 's/^import androidx.compose.material3.ColumnScope$/import androidx.compose.foundation.layout.ColumnScope/' \
+            project/app/src/main/java/ndr/aircrtl/ui/components/Components.kt
 
       - name: Download hand model (checksum verified)
         shell: bash
